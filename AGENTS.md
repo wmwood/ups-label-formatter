@@ -15,24 +15,25 @@ for the distinction between the source, label and output.
   Keep crop and padding independently testable. Share processing interfaces and
   HTTP contracts under `src/Server/Contracts`.
 - **Hangfire** runs processing in the background with in-memory job state. The
-  result store is volatile. Use the approved specification for lifecycle behavior.
+  result store is volatile. Completed batches expire after 30 minutes or on clear, replacement, or restart.
 - **GitHub to Dokploy** is the preferred deployment path for a single Linux
-  container. Verify its runtime independently of local builds.
+  container. Follow the [deployment and smoke guide](docs/deployment.md).
 
 ## Setup and verification
 
 Follow the pinned toolchain and working directories in [README.md](README.md).
-From the checkout root, the scaffold supplies these checks.
+Run these checks from the checkout root.
 
 ```powershell
 rtk proxy pwsh -NoProfile -File ./eng/check.ps1 -Suite scaffold
 rtk proxy pwsh -NoProfile -File ./eng/check.ps1 -Suite server
 rtk proxy pwsh -NoProfile -File ./eng/check.ps1 -Suite web
+rtk proxy pwsh -NoProfile -File ./eng/check.ps1 -Suite browser
 rtk proxy git diff --check HEAD
 ```
 
-The browser suite uses the same check runner once its bootstrap is added. Use
-standard .NET and Angular formatters. Required integration and browser coverage
+Use standard .NET and Angular formatters. The Linux container smoke profile runs
+separately against a dedicated loopback container. Required integration and browser coverage
 uses synthetic UPS-style layouts. Verify the full crop before padding, actual
 JPEG dimensions and density, and both upload paths through background processing
 and download. Keep `sample-files/` and private shipment data out of Git, Docker,

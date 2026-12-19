@@ -1,18 +1,19 @@
 # UPS Label Formatter glossary
 
-These terms describe the owner's [intended workflow](AGENTS.md#purpose) and
-[planned architecture](AGENTS.md#planned-architecture). There are no code aliases
-yet. The owner decides product names and meanings.
+These terms describe the [product and architecture](AGENTS.md). The owner
+decides product names and meanings.
 
-| Term | Meaning | Source |
+| Term | Meaning | Code |
 | --- | --- | --- |
-| Source file | An uploaded image or UPS PDF. It may contain material outside the shipping label. | [Owner’s input requirements](AGENTS.md#purpose) |
-| UPS shipping label | The complete region to preserve for printing. Its boundaries can differ from the edges of the source image or PDF page. | [Owner’s crop requirements](AGENTS.md#purpose) |
-| Tight crop | The smallest practical region that retains the entire label before adding a margin. | [Owner’s crop requirements](AGENTS.md#purpose) |
-| Padding | A small margin added after cropping. The exact amount is undecided. | [Owner’s output requirements](AGENTS.md#purpose) |
-| Print-ready JPEG | The cropped and padded JPG intended to print at about 4 × 6 inches. Pixel dimensions depend on the chosen print resolution. | [Owner’s print target](AGENTS.md#purpose) |
-| Label processing job | Background work scheduled through Hangfire to locate and format a label. How uploads map to jobs remains open. | [Owner’s background processing plan](AGENTS.md#planned-architecture) |
+| Source file | An ordered uploaded PDF, PNG, JPEG, or static GIF. Its page may contain material outside the shipping label. | [`BatchUpload`](src/Server/Features/Batches/BatchUpload.cs), [`SourceReader`](src/Server/Features/Sources/SourceReader.cs) |
+| Source page | One normalized raster from a PDF page or the only frame of a static image. Page ordinals are one-based and remain stable across skips. | [`SourceOutcome`, `PageRaster`](src/Server/Contracts/ProcessingPorts.cs) |
+| UPS shipping label | The complete boxed region preserved for printing, including its border and clear space. | [`LabelCandidate`](src/Server/Contracts/ProcessingPorts.cs) |
+| Tight crop | The half-open rectangle that preserves the complete label before rotation and padding. | [`PixelBounds`](src/Server/Contracts/ProcessingPorts.cs) |
+| Padding | White space around the centered upright crop, at least 38 pixels on each side. | [`LabelFormatter`](src/Server/Features/Formatting/LabelFormatter.cs) |
+| Print-ready JPEG | A label image sized 1200 × 1800 pixels at 300 dpi for a 4 × 6 inch print. | [`FormattedLabel`](src/Server/Contracts/ProcessingPorts.cs) |
+| Batch | One ordered upload selection and its file, page, and result state. An isolated reference and access token allow the same tab to reconnect. | [`BatchReference`, `BatchSnapshot`](src/Server/Contracts/BatchContract.cs) |
+| Label processing job | Hangfire background execution of one batch through decoding, label detection, and formatting. | [`BatchProcessor`](src/Server/Features/Batches/BatchProcessor.cs) |
+| Result lifetime | The completed batch's 30-minute memory retention, ending earlier on clear, replacement, or restart. | [`ResultLifetime`](src/Server/Contracts/BatchContract.cs), [`BatchStore`](src/Server/Features/Batches/BatchStore.cs) |
 
-Keep entries focused on project terminology and useful distinctions. When code
-exists, link relevant identifiers and source files alongside the owner decisions.
-Update or remove affected entries in the same reviewed feature.
+Keep entries focused on project terminology and useful distinctions. Update or
+remove affected entries in the same reviewed feature.

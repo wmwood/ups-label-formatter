@@ -10,3 +10,4 @@ sample-files
 **/playwright-report
 **/test-results
 **/coverage
+tests
