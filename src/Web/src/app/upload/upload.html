@@ -1,0 +1,189 @@
+<section
+  class="upload-zone"
+  [class.dragging]="dragging()"
+  (dragenter)="dragEnter($event)"
+  (dragover)="dragOver($event)"
+  (dragleave)="dragLeave($event)"
+  (drop)="drop($event)"
+  aria-labelledby="upload-heading"
+>
+  <div>
+    <h2 id="upload-heading">Add shipping labels</h2>
+    <p>Drop files here or use the file picker to start a batch.</p>
+    <p class="limits" id="upload-limits">
+      PDF, PNG, JPEG, or static GIF. Up to 20 files and 100 MiB total. Files over 20 MiB are
+      skipped.
+    </p>
+  </div>
+  <input
+    id="label-files"
+    type="file"
+    multiple
+    aria-label="Choose files"
+    aria-describedby="upload-limits"
+    [disabled]="busy() || replacement() !== null"
+    (change)="pick(picker)"
+    #picker
+  />
+</section>
+
+@if (replacement()) {
+  <section class="notice" role="group" aria-labelledby="replacement-heading">
+    <h2 id="replacement-heading">Replace this batch?</h2>
+    <p>Starting the new batch clears the current labels and downloads.</p>
+    <div class="actions">
+      <button type="button" class="primary" (click)="confirmReplacement()">Replace batch</button>
+      <button type="button" (click)="cancelReplacement()">Keep current batch</button>
+    </div>
+  </section>
+}
+
+<div class="messages" role="status" aria-atomic="true">
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+  @if (loading() && !connectionLost()) {
+    <p>
+      {{
+        oversized().length ? 'Submitting batch. Oversized files will be skipped.' : 'Opening batch…'
+      }}
+    </p>
+  }
+  @if (editing()) {
+    <p>Clearing batch…</p>
+  }
+</div>
+
+@if (connectionLost()) {
+  <section class="notice">
+    <h2>Connection interrupted</h2>
+    <p>Checking whether the batch is still available. You can also reconnect now.</p>
+    <button type="button" [disabled]="pollPending() || editing()" (click)="reconnect()">
+      Reconnect
+    </button>
+  </section>
+}
+
+@if (oversized().length && !finished()) {
+  <p class="notice">Over the individual size limit: file {{ oversized().join(', ') }}.</p>
+}
+
+@if (batch(); as current) {
+  <section class="batch" aria-labelledby="batch-heading">
+    <header class="section-header">
+      <div>
+        <h2 id="batch-heading">Batch progress</h2>
+        <p role="status">
+          {{ stateLabels[current.state] }} · {{ labels().length }}
+          {{ labels().length === 1 ? 'label' : 'labels' }} ready
+        </p>
+      </div>
+      @if (finished()) {
+        <button type="button" [disabled]="editing() || replacement() !== null" (click)="clear()">
+          Clear batch
+        </button>
+      }
+    </header>
+
+    @if (current.diagnostic; as diagnostic) {
+      <p>{{ diagnostic.message }}</p>
+    }
+
+    <ul class="file-list" aria-label="Files in this batch">
+      @for (file of current.files; track file.fileNumber) {
+        <li class="file-row">
+          <div class="file-line">
+            <h3>File {{ file.fileNumber }}</h3>
+            <span class="file-state">{{ stateLabels[file.state] }}</span>
+            <span class="page-count"
+              >{{ file.pagesProcessed }}
+              {{ file.pagesProcessed === 1 ? 'page' : 'pages' }} inspected</span
+            >
+          </div>
+          @if (file.diagnostic; as diagnostic) {
+            <p>{{ diagnostic.message }}</p>
+          }
+          @for (page of file.pages; track page.pageNumber) {
+            @for (diagnostic of page.diagnostics; track $index) {
+              <p>Page {{ page.pageNumber }} · {{ diagnostic.message }}</p>
+            }
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (!connectionLost() && labels().length) {
+    <section class="results" aria-labelledby="results-heading">
+      <header class="section-header">
+        <div>
+          <h2 id="results-heading">Print-ready labels</h2>
+          <p>4 × 6 inch JPEGs at 300 dpi</p>
+        </div>
+        @if (finished() && current.archiveAvailable) {
+          <button
+            type="button"
+            class="primary"
+            [disabled]="editing() || downloading().has('archive')"
+            (click)="download()"
+          >
+            Download ZIP
+          </button>
+        }
+      </header>
+
+      <ul class="label-list">
+        @for (label of labels(); track label.labelId) {
+          <li class="label">
+            <div class="preview">
+              @if (previewUrls().get(label.labelId); as url) {
+                <img
+                  [src]="url"
+                  [alt]="
+                    'Preview of file ' +
+                    label.fileNumber +
+                    ', page ' +
+                    label.pageNumber +
+                    ', label ' +
+                    label.labelNumber
+                  "
+                  loading="lazy"
+                  width="1200"
+                  height="1800"
+                />
+              } @else if (previewFailures().has(label.labelId)) {
+                <button type="button" [disabled]="editing()" (click)="retryPreview(label.labelId)">
+                  Retry preview
+                </button>
+              } @else {
+                <span>Loading preview…</span>
+              }
+            </div>
+            <div class="label-details">
+              <h3>
+                File {{ label.fileNumber }} · Page {{ label.pageNumber }} · Label
+                {{ label.labelNumber }}
+              </h3>
+              <p class="filename">{{ label.fileName }}</p>
+              @if (label.lowResolution) {
+                <p class="resolution-warning">Low resolution. The source was enlarged to fit.</p>
+              }
+              <button
+                type="button"
+                [disabled]="editing() || downloading().has(label.labelId)"
+                (click)="download(label)"
+                [attr.aria-label]="'Download ' + label.fileName"
+              >
+                Download JPEG
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else if (!connectionLost() && finished()) {
+    <p class="notice">
+      No labels were produced. Review the file details, then add another selection.
+    </p>
+  }
+}
