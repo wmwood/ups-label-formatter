@@ -160,8 +160,24 @@ public class SourceReaderTests
         Assert.Equal(SKColors.White, page.Bitmap.GetPixel(270, 570));
     }
 
+    [Theory]
+    [InlineData(612, 792, 2550, 3300)]
+    [InlineData(1500, 1500, 4000, 4000)]
+    [InlineData(1800, 720, 6000, 2400)]
+    [InlineData(720, 1800, 2400, 6000)]
+    [InlineData(1200, 1000, 4381, 3651)]
+    public async Task FitsPdfWithinBothRasterLimits(int width, int height, int expectedWidth, int expectedHeight)
+    {
+        using var source = CreatePdf(1, width, height);
+        await using var outcomes = reader.ReadAsync(source, 1, 1, default).GetAsyncEnumerator();
+        Assert.True(await outcomes.MoveNextAsync());
+        using var page = Assert.IsType<PageRaster>(outcomes.Current.Raster);
+        Assert.Equal((expectedWidth, expectedHeight), (page.Bitmap.Width, page.Bitmap.Height));
+        Assert.Null(page.OriginalRasterSize);
+    }
+
     [Fact]
-    public async Task RejectsUnsafeDimensionsAndContinuesAfterBadPdfPage()
+    public async Task RejectsUnsafeImageDimensions()
     {
         using var largeImage = new SKBitmap(6001, 1);
         using var png = largeImage.Encode(SKEncodedImageFormat.Png, 100);
@@ -169,8 +185,15 @@ public class SourceReaderTests
         var invalidImage = Assert.Single(await DrainAsync(image, 1, 1));
         Assert.Equal("unsafe_dimensions", invalidImage.Diagnostic?.Code);
         Assert.False(invalidImage.ConsumesPageBudget);
+    }
 
-        using var pdf = CreatePdf(2, firstWidth: 2000);
+    [Theory]
+    [InlineData(2000, 4)]
+    [InlineData(6001, 720)]
+    [InlineData(4001, 4001)]
+    public async Task RejectsUnsafeDimensionsAndContinuesAfterBadPdfPage(int width, int height)
+    {
+        using var pdf = CreatePdf(2, width, height);
         var outcomes = await DrainAsync(pdf, 2, 2);
         Assert.Equal("unsafe_dimensions", outcomes[0].Diagnostic?.Code);
         Assert.True(outcomes[0].ConsumesPageBudget);
@@ -291,14 +314,14 @@ public class SourceReaderTests
         throw new FileNotFoundException($"Missing synthetic fixture {file}.");
     }
 
-    private static MemoryStream CreatePdf(int pages, int firstWidth = 4)
+    private static MemoryStream CreatePdf(int pages, int firstWidth = 4, int firstHeight = 4)
     {
         var stream = new MemoryStream();
         using (var document = SKDocument.CreatePdf(stream))
         {
             for (int index = 0; index < pages; index++)
             {
-                var canvas = document.BeginPage(index == 0 ? firstWidth : 4, 4);
+                var canvas = document.BeginPage(index == 0 ? firstWidth : 4, index == 0 ? firstHeight : 4);
                 canvas.Clear(SKColors.White);
                 document.EndPage();
             }

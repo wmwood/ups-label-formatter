@@ -106,6 +106,33 @@ internal static class PdfSource
         }
     }
 
+    private static PixelSize? RenderSize(double widthPoints, double heightPoints)
+    {
+        // Keep at least one pixel per point and reject invalid or extreme page boxes.
+        if (!SourceLimits.IsSupportedSize(widthPoints, heightPoints))
+        {
+            return null;
+        }
+
+        double width = Math.Ceiling(widthPoints * RenderDpi / PdfPointsPerInch);
+        double height = Math.Ceiling(heightPoints * RenderDpi / PdfPointsPerInch);
+        if (SourceLimits.IsSupportedSize(width, height))
+        {
+            return new PixelSize((int)width, (int)height);
+        }
+
+        // Render the whole page directly into a bounded bitmap. Round down so
+        // neither the longest side nor the total pixel count exceeds its cap.
+        double scale = Math.Min(SourceLimits.MaxDimension / Math.Max(widthPoints, heightPoints),
+            Math.Sqrt(SourceLimits.MaxPixels / (widthPoints * heightPoints)));
+        width = Math.Floor(widthPoints * scale);
+        height = Math.Floor(heightPoints * scale);
+        // A reduced page must still be wide and tall enough for a detectable outline.
+        return width >= 64 && height >= 64 && SourceLimits.IsSupportedSize(width, height)
+            ? new PixelSize((int)width, (int)height)
+            : null;
+    }
+
     private static SourceOutcome Render(
         FpdfDocumentT document, int fileNumber, int index, CancellationToken cancellationToken)
     {
@@ -125,9 +152,7 @@ internal static class PdfSource
                 try
                 {
                     // PDFium incorporates the page's display rotation and crop box into its size.
-                    double width = Math.Ceiling(fpdfview.FPDF_GetPageWidth(page) * RenderDpi / PdfPointsPerInch);
-                    double height = Math.Ceiling(fpdfview.FPDF_GetPageHeight(page) * RenderDpi / PdfPointsPerInch);
-                    if (!SourceLimits.IsSupportedSize(width, height))
+                    if (RenderSize(fpdfview.FPDF_GetPageWidth(page), fpdfview.FPDF_GetPageHeight(page)) is not { } size)
                     {
                         return SourceReader.PageError(number, SourceLimits.UnsafeDimensions);
                     }
@@ -137,7 +162,7 @@ internal static class PdfSource
                         return SourceReader.PageError(number, PdfPageBudget.Exceeded);
                     }
 
-                    var info = new SKImageInfo((int)width, (int)height, SKColorType.Bgra8888, SKAlphaType.Opaque);
+                    var info = new SKImageInfo(size.Width, size.Height, SKColorType.Bgra8888, SKAlphaType.Opaque);
                     result = new SKBitmap();
                     if (!result.TryAllocPixels(info))
                     {

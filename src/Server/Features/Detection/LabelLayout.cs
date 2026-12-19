@@ -127,7 +127,23 @@ internal sealed class LabelLayout(InkRaster ink, PixelBounds bounds, bool sidewa
             return false;
         }
 
-        var first = upsideDown ? split : split - 2;
+        var adjacent = upsideDown ? split : split - 2;
+        if (HasPanelDivider(rules, adjacent, cancellationToken))
+        {
+            return true;
+        }
+
+        // A shorter service band can separate the divided routing panel from
+        // the tracking barcode. Both panels must still be bounded by rules.
+        var routing = adjacent + (upsideDown ? 1 : -1);
+        return PanelHeight(adjacent) < PanelHeight(routing)
+            && HasPanelDivider(rules, routing, cancellationToken);
+
+        int PanelHeight(int index) => rules[index + 1].First - rules[index].Last - 1;
+    }
+
+    private bool HasPanelDivider(List<Rule> rules, int first, CancellationToken cancellationToken)
+    {
         var top = rules[first].Last;
         var bottom = rules[first + 1].First;
         var gap = bottom - top - 1;

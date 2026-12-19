@@ -21,6 +21,65 @@ public sealed class BatchApiTests
     private const string PrivateName = "synthetic-name-to-omit.png";
     private static readonly byte[] Unknown = [34, 56, 78];
 
+    [Theory]
+    [InlineData(90, true)]
+    [InlineData(-90, true)]
+    [InlineData(-90, false)]
+    public async Task ProcessesSidewaysLabelWithServiceBandOnLargeSquarePdf(int rotation, bool divided)
+    {
+        using var bytes = new MemoryStream();
+        using (var pdf = SKDocument.CreatePdf(bytes))
+        using (var ink = new SKPaint { Color = SKColors.Black })
+        {
+            var canvas = pdf.BeginPage(1500, 1500);
+            canvas.Translate(750, 750);
+            canvas.RotateDegrees(rotation);
+            canvas.Translate(-400, -600);
+            ink.Style = SKPaintStyle.Stroke;
+            ink.StrokeWidth = 6;
+            canvas.DrawRect(3, 3, 794, 1194, ink);
+            ink.Style = SKPaintStyle.Fill;
+            foreach (var y in new[] { 420, 640, 760, 1000 })
+            {
+                canvas.DrawRect(0, y, 800, 6, ink);
+            }
+
+            if (divided)
+            {
+                canvas.DrawRect(240, 420, 6, 220, ink);
+            }
+
+            for (int x = 100; x < 700; x += 12)
+            {
+                canvas.DrawRect(x, 790, 6, 180, ink);
+            }
+
+            pdf.EndPage();
+            pdf.Close();
+        }
+
+        using var factory = new WebApplicationFactory<Program>();
+        using var client = factory.CreateClient();
+        var batch = await Start(client, bytes.ToArray());
+        var result = await Finish(client, batch);
+        if (!divided)
+        {
+            Assert.Empty(result.Labels);
+            var page = Assert.Single(Assert.Single(result.Files).Pages);
+            Assert.Equal("labelAmbiguous", Assert.Single(page.Diagnostics).Code);
+            return;
+        }
+
+        Assert.Equal(BatchState.Completed, result.State);
+        var label = Assert.Single(result.Labels);
+        using var response = await Send(client, batch, HttpMethod.Get, "/labels/" + label.LabelId);
+        using var jpeg = SKBitmap.Decode(await response.Content.ReadAsByteArrayAsync());
+        Assert.Equal((1200, 1800), (jpeg.Width, jpeg.Height));
+        // The routing divider belongs on the left, above the service band.
+        Assert.True(jpeg.GetPixel(380, 800).Red < 80);
+        Assert.True(jpeg.GetPixel(820, 800).Red > 200);
+    }
+
     [Fact]
     public async Task DownloadsOrderedSuccessesWithExactArchiveBytesAndPrivateAccess()
     {
