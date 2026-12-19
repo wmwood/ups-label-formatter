@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "pdfReferenceDpi": 300,
+  "files": [
+    {
+      "file": "near-edge.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            728,
+            1076
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                1,
+                2,
+                713,
+                1042
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": true,
+              "uprightSize": [
+                712,
+                1040
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    18,
+                    26,
+                    43,
+                    57
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    669,
+                    28,
+                    694,
+                    59
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    18,
+                    973,
+                    41,
+                    1007
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    664,
+                    970,
+                    691,
+                    1007
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-PNG",
+                "uprightBounds": [
+                  88,
+                  730,
+                  624,
+                  833
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 1,
+      "sha256": "1acfb225ef64374db6bb58e17709a0bc48621d6709b1a858540cfca92039c6be"
+    },
+    {
+      "file": "white-strip.jpg",
+      "format": "jpeg",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            1370,
+            1690
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                140,
+                27,
+                1280,
+                1647
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": false,
+              "uprightSize": [
+                1140,
+                1620
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    28,
+                    40,
+                    68,
+                    89
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    1070,
+                    44,
+                    1112,
+                    92
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    28,
+                    1516,
+                    66,
+                    1568
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    1064,
+                    1511,
+                    1107,
+                    1568
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-JPG",
+                "uprightBounds": [
+                  168,
+                  1137,
+                  972,
+                  1298
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 2,
+      "sha256": "e209bd4e128c26c78b6d5ce5adc836b0eed200ad0a2732e16297804012fd98b8"
+    },
+    {
+      "file": "transparent-edge.gif",
+      "format": "gif",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            600,
+            830
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                0,
+                0,
+                520,
+                798
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": true,
+              "uprightSize": [
+                520,
+                798
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    13,
+                    20,
+                    31,
+                    44
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    488,
+                    22,
+                    507,
+                    45
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    13,
+                    747,
+                    30,
+                    772
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    485,
+                    745,
+                    505,
+                    772
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-GIF",
+                "uprightBounds": [
+                  126,
+                  560,
+                  394,
+                  639
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 3,
+      "sha256": "8c0987f79ad0f0656f5faea590f5f63e72212c6b6df717b2d64693985ff10502"
+    },
+    {
+      "file": "rotated-small.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            550,
+            520
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                44,
+                107,
+                469,
+                377
+              ],
+              "clockwiseCorrection": 90,
+              "lowResolution": true,
+              "uprightSize": [
+                270,
+                425
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    7,
+                    11,
+                    16,
+                    23
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    254,
+                    11,
+                    263,
+                    24
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    7,
+                    398,
+                    16,
+                    411
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    252,
+                    397,
+                    262,
+                    411
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-SMALL",
+                "uprightBounds": [
+                  57,
+                  298,
+                  213,
+                  340
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 4,
+      "sha256": "826aa3f4c9db981fecebeb6a790bb24cc8acdafd53bab3510be8742f03e1fc23"
+    },
+    {
+      "file": "three-labels.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            1750,
+            1810
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                61,
+                88,
+                511,
+                778
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": true,
+              "uprightSize": [
+                450,
+                690
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    11,
+                    17,
+                    27,
+                    38
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    423,
+                    19,
+                    439,
+                    39
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    11,
+                    646,
+                    26,
+                    668
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    420,
+                    644,
+                    437,
+                    668
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-LEFT",
+                "uprightBounds": [
+                  80,
+                  484,
+                  370,
+                  553
+                ]
+              }
+            },
+            {
+              "labelNumber": 2,
+              "bounds": [
+                939,
+                88,
+                1444,
+                898
+              ],
+              "clockwiseCorrection": 180,
+              "lowResolution": true,
+              "uprightSize": [
+                505,
+                810
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    13,
+                    20,
+                    30,
+                    45
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    474,
+                    22,
+                    492,
+                    46
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    13,
+                    758,
+                    29,
+                    784
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    471,
+                    756,
+                    490,
+                    784
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-RIGHT",
+                "uprightBounds": [
+                  96,
+                  569,
+                  408,
+                  649
+                ]
+              }
+            },
+            {
+              "labelNumber": 3,
+              "bounds": [
+                98,
+                998,
+                598,
+                1758
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": true,
+              "uprightSize": [
+                500,
+                760
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    12,
+                    19,
+                    30,
+                    42
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    470,
+                    21,
+                    488,
+                    43
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    12,
+                    711,
+                    29,
+                    736
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    466,
+                    709,
+                    486,
+                    736
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-LOWER",
+                "uprightBounds": [
+                  94,
+                  534,
+                  406,
+                  609
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 5,
+      "sha256": "9c3ddb3d08e01f0fd318ec287615d58bce1f29327136b32af1a24a34047bb46e"
+    },
+    {
+      "file": "one-clipped-one-complete.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            1600,
+            1100
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                932,
+                115,
+                1470,
+                926
+              ],
+              "clockwiseCorrection": 0,
+              "lowResolution": true,
+              "uprightSize": [
+                538,
+                811
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    13,
+                    20,
+                    32,
+                    45
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    505,
+                    22,
+                    525,
+                    46
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    13,
+                    759,
+                    31,
+                    785
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    502,
+                    757,
+                    522,
+                    785
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-GOOD",
+                "uprightBounds": [
+                  124,
+                  569,
+                  414,
+                  650
+                ]
+              }
+            }
+          ],
+          "diagnostics": [
+            "labelClipped"
+          ],
+          "distractors": [],
+          "rejectedRegions": [
+            {
+              "visibleBounds": [
+                0,
+                64,
+                416,
+                834
+              ],
+              "reason": "labelClipped"
+            }
+          ]
+        }
+      ],
+      "fileNumber": 6,
+      "sha256": "c99b58c4f4116ccfda72fcabb8645a01655a8d803eea5e8816b9a50eca563830"
+    },
+    {
+      "file": "overlap.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            1230,
+            1060
+          ],
+          "labels": [],
+          "diagnostics": [
+            "labelAmbiguous"
+          ],
+          "distractors": [],
+          "rejectedRegions": [
+            {
+              "visibleBounds": [
+                91,
+                60,
+                681,
+                950
+              ],
+              "reason": "labelAmbiguous"
+            },
+            {
+              "visibleBounds": [
+                470,
+                117,
+                1050,
+                977
+              ],
+              "reason": "labelAmbiguous"
+            }
+          ]
+        }
+      ],
+      "fileNumber": 7,
+      "sha256": "f744fa8e75a602790636944b423f2a24fef6ac87cddca0030c0e0cc1410b99ca"
+    },
+    {
+      "file": "unrelated.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            1140,
+            1140
+          ],
+          "labels": [],
+          "diagnostics": [
+            "noLabel"
+          ],
+          "distractors": [
+            {
+              "bounds": [
+                26,
+                38,
+                850,
+                94
+              ],
+              "kind": "Unrelated document"
+            },
+            {
+              "bounds": [
+                135,
+                229,
+                735,
+                1034
+              ],
+              "kind": "genericBox"
+            }
+          ],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 8,
+      "sha256": "4ac163311f6ec58a2026610dfc16614900e3eb21409a5fa275a958102565d15f"
+    },
+    {
+      "file": "blank.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            650,
+            730
+          ],
+          "labels": [],
+          "diagnostics": [
+            "noLabel"
+          ],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 9,
+      "sha256": "d24d36bc8eaba8fff2f3c020d99af254e6176cf8426c89064bd85f2091edda3a"
+    },
+    {
+      "file": "padded.png",
+      "format": "png",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            2230,
+            2030
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                830,
+                371,
+                1674,
+                1634
+              ],
+              "clockwiseCorrection": 180,
+              "lowResolution": true,
+              "uprightSize": [
+                844,
+                1263
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    21,
+                    32,
+                    51,
+                    69
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    793,
+                    34,
+                    823,
+                    72
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    21,
+                    1182,
+                    49,
+                    1223
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    787,
+                    1178,
+                    820,
+                    1223
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-PAD",
+                "uprightBounds": [
+                  154,
+                  887,
+                  690,
+                  1012
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 10,
+      "sha256": "70594fb595adca74a17d97301981717915431f20670953ddf742d804a2ac6022"
+    },
+    {
+      "file": "sideways-letter.pdf",
+      "format": "pdf",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            2550,
+            3300
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                413,
+                1080,
+                2083,
+                2220
+              ],
+              "clockwiseCorrection": 270,
+              "lowResolution": false,
+              "uprightSize": [
+                1140,
+                1670
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    28,
+                    42,
+                    68,
+                    92
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    1070,
+                    45,
+                    1112,
+                    95
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    28,
+                    1563,
+                    66,
+                    1617
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    1064,
+                    1558,
+                    1107,
+                    1617
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-PDF",
+                "uprightBounds": [
+                  168,
+                  1172,
+                  972,
+                  1338
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [
+            {
+              "bounds": [
+                195,
+                212,
+                1500,
+                280
+              ],
+              "kind": "Synthetic return instructions"
+            },
+            {
+              "bounds": [
+                533,
+                2957,
+                1945,
+                3027
+              ],
+              "kind": "Fixture footer outside label"
+            }
+          ],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 11,
+      "sha256": "b9aaa6f85313e8b4b0eae891d08050482ba700bcb03d540913f825a2621f158a"
+    },
+    {
+      "file": "mixed-pages.pdf",
+      "format": "pdf",
+      "fileDiagnostic": null,
+      "pages": [
+        {
+          "pageNumber": 1,
+          "size": [
+            2550,
+            3300
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                413,
+                1080,
+                2083,
+                2220
+              ],
+              "clockwiseCorrection": 270,
+              "lowResolution": false,
+              "uprightSize": [
+                1140,
+                1670
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    28,
+                    42,
+                    68,
+                    92
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    1070,
+                    45,
+                    1112,
+                    95
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    28,
+                    1563,
+                    66,
+                    1617
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    1064,
+                    1558,
+                    1107,
+                    1617
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-PDF",
+                "uprightBounds": [
+                  168,
+                  1172,
+                  972,
+                  1338
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [
+            {
+              "bounds": [
+                195,
+                212,
+                1500,
+                280
+              ],
+              "kind": "Synthetic return instructions"
+            },
+            {
+              "bounds": [
+                533,
+                2957,
+                1945,
+                3027
+              ],
+              "kind": "Fixture footer outside label"
+            }
+          ],
+          "rejectedRegions": []
+        },
+        {
+          "pageNumber": 2,
+          "size": [
+            2550,
+            3300
+          ],
+          "labels": [],
+          "diagnostics": [
+            "noLabel"
+          ],
+          "distractors": [],
+          "rejectedRegions": []
+        },
+        {
+          "pageNumber": 3,
+          "size": [
+            2550,
+            3300
+          ],
+          "labels": [
+            {
+              "labelNumber": 1,
+              "bounds": [
+                156,
+                1425,
+                1260,
+                3045
+              ],
+              "clockwiseCorrection": 180,
+              "lowResolution": false,
+              "uprightSize": [
+                1104,
+                1620
+              ],
+              "landmarks": [
+                {
+                  "name": "topLeft",
+                  "bounds": [
+                    28,
+                    40,
+                    66,
+                    89
+                  ],
+                  "rgb": [
+                    30,
+                    80,
+                    176
+                  ]
+                },
+                {
+                  "name": "topRight",
+                  "bounds": [
+                    1037,
+                    44,
+                    1076,
+                    92
+                  ],
+                  "rgb": [
+                    155,
+                    33,
+                    68
+                  ]
+                },
+                {
+                  "name": "bottomLeft",
+                  "bounds": [
+                    28,
+                    1516,
+                    64,
+                    1568
+                  ],
+                  "rgb": [
+                    39,
+                    111,
+                    62
+                  ]
+                },
+                {
+                  "name": "bottomRight",
+                  "bounds": [
+                    1030,
+                    1511,
+                    1072,
+                    1568
+                  ],
+                  "rgb": [
+                    99,
+                    44,
+                    144
+                  ]
+                }
+              ],
+              "barcode": {
+                "format": "Code128",
+                "value": "SYNTH-PAGEC",
+                "uprightBounds": [
+                  162,
+                  1137,
+                  942,
+                  1298
+                ]
+              }
+            }
+          ],
+          "diagnostics": [],
+          "distractors": [],
+          "rejectedRegions": []
+        }
+      ],
+      "fileNumber": 12,
+      "sha256": "8922424a598a4a51ce40d013586e7ce7a06d8c138cc2c8921af923d86230806b"
+    },
+    {
+      "file": "password-required.pdf",
+      "format": "pdf",
+      "fileDiagnostic": "encryptedPdf",
+      "pages": [],
+      "fileNumber": 13,
+      "sha256": "d3886f47a1f544bd3dc9a8051cf503ec4bbbfb86005a812054629b72d051196c"
+    },
+    {
+      "file": "animated.gif",
+      "format": "gif",
+      "fileDiagnostic": "animatedGif",
+      "pages": [],
+      "fileNumber": 14,
+      "sha256": "611c72c20302dbc3032489dc23e83910e8db8a81bed47c0354958ab8207bc3a7"
+    },
+    {
+      "file": "corrupt.pdf",
+      "format": "pdf",
+      "fileDiagnostic": "unreadablePdf",
+      "pages": [],
+      "fileNumber": 15,
+      "sha256": "fea4eead3a121c170d33c81c68522b1de6ba6c74f945b47fbed4aaa7bbe197fc"
+    },
+    {
+      "file": "corrupt.png",
+      "format": "png",
+      "fileDiagnostic": "unreadableImage",
+      "pages": [],
+      "fileNumber": 16,
+      "sha256": "8bcbadddf1a6cfa85c7c8157f34cf022bcd1111ba25a13fc85ae42e2a527efec"
+    },
+    {
+      "file": "unsupported.png",
+      "format": "unsupported",
+      "fileDiagnostic": "unsupportedFile",
+      "pages": [],
+      "fileNumber": 17,
+      "sha256": "fc1b7223af61ec9be1add880520e3651ee25815071a1c486a67a170f2ad4e4d5"
+    },
+    {
+      "file": "empty.jpg",
+      "format": "empty",
+      "fileDiagnostic": "emptyFile",
+      "pages": [],
+      "fileNumber": 18,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
