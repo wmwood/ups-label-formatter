@@ -1,0 +1,565 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UPS Label Formatter batch API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/batches": {
+      "post": {
+        "operationId": "startBatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "files"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 20
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid selection.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostic"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Selection exceeds the server upload limit.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostic"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Worker capacity is temporarily unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostic"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/batches/{batchId}": {
+      "parameters": [
+        {
+          "name": "batchId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getBatch",
+        "security": [
+          {
+            "BatchAccess": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current state and ordered outcomes.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchSnapshot"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Batch or result unavailable, including missing access, clearing and expiration.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "clearBatch",
+        "security": [
+          {
+            "BatchAccess": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Cleared.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Batch or result unavailable, including missing access, clearing and expiration.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Batch is busy.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostic"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/batches/{batchId}/labels/{labelId}": {
+      "parameters": [
+        {
+          "name": "batchId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "labelId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getLabel",
+        "security": [
+          {
+            "BatchAccess": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Printable JPEG.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Batch or result unavailable, including missing access, clearing and expiration.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DownloadCapacity"
+          }
+        }
+      }
+    },
+    "/api/batches/{batchId}/archive": {
+      "parameters": [
+        {
+          "name": "batchId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getArchive",
+        "security": [
+          {
+            "BatchAccess": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ZIP of completed, successful results.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Batch or result unavailable, including missing access, clearing and expiration.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Batch is busy.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnostic"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/DownloadCapacity"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BatchAccess": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Batch-Access"
+      }
+    },
+    "responses": {
+      "DownloadCapacity": {
+        "description": "All download slots are in use. Retry the download shortly.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "example": {
+              "code": "download_capacity",
+              "message": "The service is handling other downloads. Try again shortly."
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "BatchReference": {
+        "type": "object",
+        "required": [
+          "batchId",
+          "accessToken"
+        ],
+        "properties": {
+          "batchId": {
+            "type": "string"
+          },
+          "accessToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Diagnostic": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchState": {
+        "type": "string",
+        "enum": [
+          "Queued",
+          "Running",
+          "Completed",
+          "Partial",
+          "Failed"
+        ]
+      },
+      "BatchSnapshot": {
+        "type": "object",
+        "required": [
+          "batchId",
+          "state",
+          "files",
+          "labels",
+          "archiveAvailable"
+        ],
+        "properties": {
+          "batchId": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/BatchState"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileOutcome"
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LabelResult"
+            }
+          },
+          "archiveAvailable": {
+            "type": "boolean"
+          },
+          "diagnostic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diagnostic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileOutcome": {
+        "type": "object",
+        "required": [
+          "fileNumber",
+          "state",
+          "pagesProcessed",
+          "pages"
+        ],
+        "properties": {
+          "fileNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "$ref": "#/components/schemas/BatchState"
+          },
+          "pagesProcessed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageOutcome"
+            }
+          },
+          "diagnostic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Diagnostic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PageOutcome": {
+        "type": "object",
+        "required": [
+          "pageNumber",
+          "diagnostics"
+        ],
+        "properties": {
+          "pageNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Diagnostic"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "LabelResult": {
+        "type": "object",
+        "required": [
+          "labelId",
+          "fileNumber",
+          "pageNumber",
+          "labelNumber",
+          "fileName",
+          "lowResolution"
+        ],
+        "properties": {
+          "labelId": {
+            "type": "string"
+          },
+          "fileNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "labelNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "lowResolution": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
