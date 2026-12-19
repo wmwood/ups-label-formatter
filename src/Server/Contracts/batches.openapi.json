@@ -266,6 +266,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/DownloadCapacity"
           }
         }
       }
@@ -336,6 +339,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "$ref": "#/components/responses/DownloadCapacity"
           }
         }
       }
@@ -347,6 +353,30 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Batch-Access"
+      }
+    },
+    "responses": {
+      "DownloadCapacity": {
+        "description": "All download slots are in use. Retry the download shortly.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "example": {
+              "code": "download_capacity",
+              "message": "The service is handling other downloads. Try again shortly."
+            }
+          }
+        }
       }
     },
     "schemas": {
