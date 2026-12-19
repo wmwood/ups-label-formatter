@@ -1,0 +1,13 @@
+{
+  "name": "ups-label-browser-checks",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@zxing/library": "0.23.0",
+    "adm-zip": "0.6.1",
+    "jpeg-js": "0.4.4"
+  }
+}
