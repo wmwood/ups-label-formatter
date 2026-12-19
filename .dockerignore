@@ -1,0 +1,12 @@
+.git
+sample-files
+**/sample-files
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/TestResults
+**/playwright-report
+**/test-results
+**/coverage
